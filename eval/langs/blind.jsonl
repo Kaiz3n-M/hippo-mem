@@ -1,0 +1,216 @@
+{"lang": "de", "text": "Jede Änderung geht über einen eigenen Zweig; direkt auf den Hauptzweig schiebt niemand.", "sort": "work"}
+{"lang": "de", "text": "Bevor etwas zusammengeführt wird, muss mindestens eine zweite Person es gelesen und freigegeben haben.", "sort": "work"}
+{"lang": "de", "text": "Bezeichner und Kommentare schreiben wir überall auf Englisch, Fachbegriffe aus dem Steuerrecht ausgenommen.", "sort": "work"}
+{"lang": "de", "text": "Wer einen Fehler behebt, schreibt zuerst einen Test, der ihn nachstellt.", "sort": "work"}
+{"lang": "de", "text": "Zugangsdaten gehören niemals ins Repository, auch nicht vorübergehend und auch nicht in Beispieldateien.", "sort": "work"}
+{"lang": "de", "text": "Commit-Nachrichten stehen im Imperativ und nennen im Rumpf, warum geändert wurde.", "sort": "work"}
+{"lang": "de", "text": "Freitagnachmittag wird grundsätzlich nichts mehr ausgeliefert.", "sort": "work"}
+{"lang": "de", "text": "Neue Abhängigkeiten nehmen wir nur auf, nachdem das Team die Lizenz geprüft und zugestimmt hat.", "sort": "work"}
+{"lang": "de", "text": "Fehler werden nirgends stillschweigend verschluckt: entweder behandeln oder mit Kontext weiterreichen.", "sort": "work"}
+{"lang": "de", "text": "Vor jeder Veröffentlichung wird das Änderungsprotokoll von Hand nachgezogen und die Versionsnummer erhöht.", "sort": "work"}
+{"lang": "de", "text": "Schemaänderungen an der Datenbank erfolgen ausschließlich über versionierte Migrationsskripte, nie per Hand.", "sort": "work"}
+{"lang": "de", "text": "Aufräumarbeiten und fachliche Änderungen kommen in getrennte Anfragen, damit man sie einzeln prüfen kann.", "sort": "work"}
+{"lang": "de", "text": "Der Export-Dialog verarbeitet höchstens 5000 Zeilen, darüber bleibt die Schaltfläche grau.", "sort": "other"}
+{"lang": "de", "text": "Das Abrechnungsmodul wurde 2021 aus dem alten PHP-System übernommen.", "sort": "other"}
+{"lang": "de", "text": "Frau Brandt aus der Buchhaltung ist Ansprechpartnerin für alles rund um Mahnläufe.", "sort": "other"}
+{"lang": "de", "text": "Die Suche auf der Kundenseite ignoriert Umlaute noch nicht richtig.", "sort": "other"}
+{"lang": "de", "text": "Im Schnitt laufen nachts etwa 40.000 Rechnungen durch den Stapeldienst.", "sort": "other"}
+{"lang": "de", "text": "Nächstes Quartal soll die Kartenansicht auf Vektorkacheln umgestellt werden.", "sort": "other"}
+{"lang": "de", "text": "Der PDF-Generator kann keine eingebetteten Schriften mit mehr als 2 MB laden.", "sort": "other"}
+{"lang": "de", "text": "Jonas hat den Zwischenspeicher ursprünglich gebaut, heute betreut ihn Meryem.", "sort": "other"}
+{"lang": "de", "text": "Auf dem Anmeldebildschirm sind Passwörter auf 64 Zeichen begrenzt.", "sort": "other"}
+{"lang": "de", "text": "Die erste Kundin ging im März 2019 mit dem Lagermodul live.", "sort": "other"}
+{"lang": "de", "text": "Der Zahlungsanbieter drosselt uns bei mehr als 100 Anfragen pro Sekunde.", "sort": "other"}
+{"lang": "de", "text": "Für den Herbst ist eine Schulung für die neuen Werkstudenten geplant.", "sort": "other"}
+{"lang": "es", "text": "Nadie sube cambios directamente a la rama principal; todo pasa por una solicitud de incorporación.", "sort": "work"}
+{"lang": "es", "text": "Cada cambio necesita la aprobación de al menos un compañero antes de fusionarse.", "sort": "work"}
+{"lang": "es", "text": "Los nombres de variables y funciones se escriben en inglés en todo el proyecto.", "sort": "work"}
+{"lang": "es", "text": "Si corriges un fallo, añade una prueba que habría fallado sin tu arreglo.", "sort": "work"}
+{"lang": "es", "text": "Las contraseñas y claves nunca se guardan en el repositorio, ni siquiera en archivos de ejemplo.", "sort": "work"}
+{"lang": "es", "text": "Los mensajes de commit empiezan con un verbo y explican el motivo del cambio.", "sort": "work"}
+{"lang": "es", "text": "No se despliega nada en viernes salvo que haya una urgencia en producción.", "sort": "work"}
+{"lang": "es", "text": "Antes de publicar una versión, se prueba a mano en el entorno de preproducción.", "sort": "work"}
+{"lang": "es", "text": "Las fechas se guardan siempre en UTC y solo se convierten al mostrarlas.", "sort": "work"}
+{"lang": "es", "text": "Nunca se edita una migración ya aplicada; se escribe otra nueva.", "sort": "work"}
+{"lang": "es", "text": "El formateador automático manda: no discutimos estilo en las revisiones.", "sort": "work"}
+{"lang": "es", "text": "Ninguna dependencia nueva entra sin haberla comentado antes con el equipo.", "sort": "work"}
+{"lang": "es", "text": "La pantalla de inventario solo muestra 200 artículos por página.", "sort": "other"}
+{"lang": "es", "text": "El módulo de facturación lo escribió Lucía durante el verano de 2022.", "sort": "other"}
+{"lang": "es", "text": "Tenemos unos 12.000 usuarios activos al mes, la mayoría desde el móvil.", "sort": "other"}
+{"lang": "es", "text": "El lector de códigos de barras no funciona en tabletas antiguas.", "sort": "other"}
+{"lang": "es", "text": "Para marzo queremos ofrecer pago con Bizum en la tienda.", "sort": "other"}
+{"lang": "es", "text": "El cliente de Valencia exige que sus informes salgan en valenciano.", "sort": "other"}
+{"lang": "es", "text": "La importación de CSV falla si el archivo supera los 20 MB.", "sort": "other"}
+{"lang": "es", "text": "Antes usábamos MongoDB, pero migramos a PostgreSQL hace dos años.", "sort": "other"}
+{"lang": "es", "text": "Javier es quien conoce mejor la integración con la agencia de transporte.", "sort": "other"}
+{"lang": "es", "text": "El gráfico de ventas no incluye las devoluciones, de momento.", "sort": "other"}
+{"lang": "es", "text": "La reunión con el proveedor de correo quedó para el día 14.", "sort": "other"}
+{"lang": "es", "text": "El servicio de notificaciones consume unos 300 MB de memoria en reposo.", "sort": "other"}
+{"lang": "fr", "text": "Personne ne pousse directement sur la branche principale, même pour une correction d'une ligne.", "sort": "work"}
+{"lang": "fr", "text": "Toute modification doit être relue par un autre développeur avant d'être fusionnée.", "sort": "work"}
+{"lang": "fr", "text": "Les commentaires expliquent le pourquoi, jamais ce que le code dit déjà.", "sort": "work"}
+{"lang": "fr", "text": "Chaque correction d'anomalie s'accompagne d'un test qui la reproduit.", "sort": "work"}
+{"lang": "fr", "text": "On ne met aucun secret dans le dépôt ; tout passe par le coffre-fort.", "sort": "work"}
+{"lang": "fr", "text": "Les messages de commit sont rédigés en français, au présent, avec le numéro du ticket.", "sort": "work"}
+{"lang": "fr", "text": "Aucune mise en production après seize heures, ni la veille d'un jour férié.", "sort": "work"}
+{"lang": "fr", "text": "Avant de livrer une version, on met à jour le journal des changements et on pose une étiquette.", "sort": "work"}
+{"lang": "fr", "text": "Les montants sont manipulés en centimes entiers partout, jamais en nombres à virgule flottante.", "sort": "work"}
+{"lang": "fr", "text": "Une fonction publique sans documentation n'est pas acceptée à la relecture.", "sort": "work"}
+{"lang": "fr", "text": "On n'ajoute pas de bibliothèque tierce sans en avoir discuté en équipe.", "sort": "work"}
+{"lang": "fr", "text": "Les données réelles des clients ne servent jamais pour les essais en local.", "sort": "work"}
+{"lang": "fr", "text": "L'écran de réservation n'affiche que les trente prochains jours.", "sort": "other"}
+{"lang": "fr", "text": "Le module d'export comptable date de la première version, sortie en 2018.", "sort": "other"}
+{"lang": "fr", "text": "Camille s'occupe des relations avec l'hébergeur depuis septembre.", "sort": "other"}
+{"lang": "fr", "text": "La génération des bulletins prend environ quatre minutes pour la plus grosse école.", "sort": "other"}
+{"lang": "fr", "text": "Nous prévoyons de remplacer l'ancien moteur de recherche au printemps.", "sort": "other"}
+{"lang": "fr", "text": "Le formulaire d'inscription refuse les pièces jointes de plus de 5 Mo.", "sort": "other"}
+{"lang": "fr", "text": "L'application compte à peu près 800 établissements abonnés.", "sort": "other"}
+{"lang": "fr", "text": "Sur Safari, le glisser-déposer du calendrier reste capricieux.", "sort": "other"}
+{"lang": "fr", "text": "Le service d'envoi de SMS est facturé au message, environ quatre centimes.", "sort": "other"}
+{"lang": "fr", "text": "Hugo a quitté l'équipe mais répond encore aux questions sur l'ancienne API.", "sort": "other"}
+{"lang": "fr", "text": "La traduction allemande de l'interface n'est terminée qu'à moitié.", "sort": "other"}
+{"lang": "fr", "text": "Le client pilote de Nantes veut un tableau de bord avant l'été.", "sort": "other"}
+{"lang": "it", "text": "Sul ramo principale non si scrive mai direttamente: ogni modifica passa da una richiesta di unione.", "sort": "work"}
+{"lang": "it", "text": "Nessuno approva il proprio lavoro, serve sempre il parere di un collega.", "sort": "work"}
+{"lang": "it", "text": "Per ogni anomalia risolta si aggiunge una verifica automatica che impedisca di ritrovarsela.", "sort": "work"}
+{"lang": "it", "text": "Le chiavi di accesso non finiscono mai nel codice, si leggono dalle variabili d'ambiente.", "sort": "work"}
+{"lang": "it", "text": "I nomi di classi e metodi sono in inglese, i commenti possono restare in italiano.", "sort": "work"}
+{"lang": "it", "text": "Ogni commit contiene una sola modifica logica, così si può annullare senza danni collaterali.", "sort": "work"}
+{"lang": "it", "text": "Il venerdì non si rilascia niente in produzione.", "sort": "work"}
+{"lang": "it", "text": "Prima di pubblicare una versione si fa un giro completo sull'ambiente di collaudo.", "sort": "work"}
+{"lang": "it", "text": "Gli errori vanno sempre registrati con il contesto, mai ignorati con un blocco vuoto.", "sort": "work"}
+{"lang": "it", "text": "Le librerie esterne si aggiornano una alla volta, mai tutte insieme.", "sort": "work"}
+{"lang": "it", "text": "Chi cambia il comportamento di una funzione aggiorna nella stessa modifica anche la documentazione.", "sort": "work"}
+{"lang": "it", "text": "Le tabelle della base dati si modificano soltanto tramite script di migrazione versionati.", "sort": "work"}
+{"lang": "it", "text": "La schermata degli ordini carica al massimo 500 righe.", "sort": "other"}
+{"lang": "it", "text": "Il modulo delle presenze è nato nel 2020 per un cliente di Bergamo.", "sort": "other"}
+{"lang": "it", "text": "Giulia segue i rapporti con il consulente del lavoro.", "sort": "other"}
+{"lang": "it", "text": "La stampa delle etichette funziona solo con le stampanti termiche Zebra.", "sort": "other"}
+{"lang": "it", "text": "Abbiamo circa 3.000 magazzinieri collegati nelle ore di punta.", "sort": "other"}
+{"lang": "it", "text": "A giugno vorremmo aggiungere il riconoscimento delle bolle da fotografia.", "sort": "other"}
+{"lang": "it", "text": "Il servizio di geolocalizzazione accetta al massimo dieci richieste al secondo.", "sort": "other"}
+{"lang": "it", "text": "La vecchia applicazione in Delphi è stata spenta lo scorso inverno.", "sort": "other"}
+{"lang": "it", "text": "Nel menu delle impostazioni manca ancora la lingua slovena.", "sort": "other"}
+{"lang": "it", "text": "Davide è in paternità fino alla fine di aprile.", "sort": "other"}
+{"lang": "it", "text": "L'archivio dei documenti occupa ormai quasi due terabyte.", "sort": "other"}
+{"lang": "it", "text": "La pagina di pagamento va in timeout dopo quindici minuti di inattività.", "sort": "other"}
+{"lang": "pt", "text": "Ninguém envia alterações direto para o ramo principal; tudo passa por pedido de integração.", "sort": "work"}
+{"lang": "pt", "text": "Toda mudança precisa ser lida e aprovada por outra pessoa antes de entrar.", "sort": "work"}
+{"lang": "pt", "text": "Quem corrige um defeito escreve também um teste que o reproduza.", "sort": "work"}
+{"lang": "pt", "text": "Senhas e chaves jamais vão para o repositório, nem em arquivos de exemplo.", "sort": "work"}
+{"lang": "pt", "text": "As mensagens de commit são curtas, no imperativo, e citam o número da tarefa.", "sort": "work"}
+{"lang": "pt", "text": "Não publicamos nada em produção às sextas-feiras.", "sort": "work"}
+{"lang": "pt", "text": "Antes de cada lançamento, atualizamos o registro de mudanças e conferimos o número da versão.", "sort": "work"}
+{"lang": "pt", "text": "Valores em dinheiro são sempre guardados em centavos, como inteiros, em qualquer parte do sistema.", "sort": "work"}
+{"lang": "pt", "text": "Nunca se apaga uma coluna do banco na mesma entrega que deixa de usá-la.", "sort": "work"}
+{"lang": "pt", "text": "Dados pessoais não aparecem em registros de log, sem exceção.", "sort": "work"}
+{"lang": "pt", "text": "Dependências novas só entram depois de conversa com a equipe.", "sort": "work"}
+{"lang": "pt", "text": "Alterações grandes são quebradas em partes pequenas, para a revisão ser possível.", "sort": "work"}
+{"lang": "pt", "text": "A tela de agendamento só permite marcar com até 90 dias de antecedência.", "sort": "other"}
+{"lang": "pt", "text": "O módulo de estoque foi reescrito pelo Rafael em 2023.", "sort": "other"}
+{"lang": "pt", "text": "Temos cerca de 450 clínicas usando o sistema atualmente.", "sort": "other"}
+{"lang": "pt", "text": "O relatório mensal demora quase dois minutos para abrir nas redes grandes.", "sort": "other"}
+{"lang": "pt", "text": "A Beatriz é o contato com o pessoal do suporte.", "sort": "other"}
+{"lang": "pt", "text": "Planejamos oferecer pagamento por Pix recorrente no segundo semestre.", "sort": "other"}
+{"lang": "pt", "text": "O campo de observações do prontuário aceita no máximo 4000 caracteres.", "sort": "other"}
+{"lang": "pt", "text": "A primeira versão do aplicativo saiu só para Android.", "sort": "other"}
+{"lang": "pt", "text": "A integração com os Correios falha quando o CEP é recém-criado.", "sort": "other"}
+{"lang": "pt", "text": "O servidor de imagens tem 500 GB, já ocupados em 70%.", "sort": "other"}
+{"lang": "pt", "text": "A Ana volta de licença em agosto.", "sort": "other"}
+{"lang": "pt", "text": "O leitor de digitais da recepção não é compatível com Linux.", "sort": "other"}
+{"lang": "ru", "text": "В главную ветку напрямую никто не пушит, все изменения идут через запрос на слияние.", "sort": "work"}
+{"lang": "ru", "text": "Любую правку перед слиянием должен посмотреть и одобрить хотя бы один коллега.", "sort": "work"}
+{"lang": "ru", "text": "Исправил ошибку — добавь тест, который без этой правки падал бы.", "sort": "work"}
+{"lang": "ru", "text": "Пароли и токены в репозиторий не кладём никогда, даже временно.", "sort": "work"}
+{"lang": "ru", "text": "Сообщения к коммитам пишем по-русски и объясняем, зачем сделано изменение.", "sort": "work"}
+{"lang": "ru", "text": "В пятницу вечером ничего не выкатываем.", "sort": "work"}
+{"lang": "ru", "text": "Перед релизом обновляем список изменений и прогоняем проверки на тестовом стенде.", "sort": "work"}
+{"lang": "ru", "text": "Время везде храним в UTC, в местное переводим только при показе пользователю.", "sort": "work"}
+{"lang": "ru", "text": "Уже применённые миграции не редактируем, вместо этого пишем новую.", "sort": "work"}
+{"lang": "ru", "text": "Пустые обработчики исключений запрещены во всём коде.", "sort": "work"}
+{"lang": "ru", "text": "Новую стороннюю библиотеку сначала обсуждаем с командой, потом подключаем.", "sort": "work"}
+{"lang": "ru", "text": "Переделку старого кода и новую функциональность не смешиваем в одном запросе.", "sort": "work"}
+{"lang": "ru", "text": "Экран корзины вмещает не больше ста позиций.", "sort": "other"}
+{"lang": "ru", "text": "Модуль отчётности достался нам от подрядчика в 2021 году.", "sort": "other"}
+{"lang": "ru", "text": "Дмитрий отвечает за связь с платёжным провайдером.", "sort": "other"}
+{"lang": "ru", "text": "Ежедневно через очередь проходит около двух миллионов сообщений.", "sort": "other"}
+{"lang": "ru", "text": "Весной планируем перевести поиск на новый движок.", "sort": "other"}
+{"lang": "ru", "text": "Загрузка фотографий в профиле ограничена десятью мегабайтами.", "sort": "other"}
+{"lang": "ru", "text": "Старая версия мобильного приложения всё ещё стоит у трети пользователей.", "sort": "other"}
+{"lang": "ru", "text": "Карта в разделе доставки не открывается без доступа к геолокации.", "sort": "other"}
+{"lang": "ru", "text": "Анна уходит в отпуск с середины июля.", "sort": "other"}
+{"lang": "ru", "text": "Сервис авторизации когда-то был частью монолита.", "sort": "other"}
+{"lang": "ru", "text": "У бесплатного тарифа провайдера карт лимит двадцать пять тысяч запросов в сутки.", "sort": "other"}
+{"lang": "ru", "text": "Заказчик из Казани просит выгрузку в формате 1С.", "sort": "other"}
+{"lang": "zh", "text": "任何人都不能直接向主分支推送代码，一律走合并请求。", "sort": "work"}
+{"lang": "zh", "text": "每个改动合并前，至少要有一位同事看过并同意。", "sort": "work"}
+{"lang": "zh", "text": "修复缺陷时必须补一个能复现问题的测试用例。", "sort": "work"}
+{"lang": "zh", "text": "密钥和密码绝对不允许写进仓库，示例配置里也不行。", "sort": "work"}
+{"lang": "zh", "text": "提交说明要写清楚改了什么、为什么改，并附上任务编号。", "sort": "work"}
+{"lang": "zh", "text": "周五下午和节假日前一天不做任何上线操作。", "sort": "work"}
+{"lang": "zh", "text": "发版之前先在预发布环境完整跑一遍，再打标签。", "sort": "work"}
+{"lang": "zh", "text": "全项目的金额一律用整数分存储，禁止使用浮点数。", "sort": "work"}
+{"lang": "zh", "text": "已经执行过的数据库迁移脚本不许修改，只能新增。", "sort": "work"}
+{"lang": "zh", "text": "日志里不得出现手机号、身份证号等个人信息。", "sort": "work"}
+{"lang": "zh", "text": "引入新的第三方依赖之前，需要先在组内讨论。", "sort": "work"}
+{"lang": "zh", "text": "重构和功能修改分开提交，不要混在一起。", "sort": "work"}
+{"lang": "zh", "text": "订单列表页一次最多加载一百条记录。", "sort": "other"}
+{"lang": "zh", "text": "报表模块是二〇二二年从旧系统迁移过来的。", "sort": "other"}
+{"lang": "zh", "text": "支付对接这块目前由王磊负责。", "sort": "other"}
+{"lang": "zh", "text": "高峰期网关每秒大约处理三千个请求。", "sort": "other"}
+{"lang": "zh", "text": "计划明年第一季度上线小程序版本。", "sort": "other"}
+{"lang": "zh", "text": "图片上传组件不支持超过十兆的文件。", "sort": "other"}
+{"lang": "zh", "text": "最早的版本只有网页端，没有手机应用。", "sort": "other"}
+{"lang": "zh", "text": "后台导出功能在旧版浏览器上会卡死。", "sort": "other"}
+{"lang": "zh", "text": "短信服务商每天限发五万条。", "sort": "other"}
+{"lang": "zh", "text": "李娜下个月调到数据组。", "sort": "other"}
+{"lang": "zh", "text": "华南区客户占总订单量的四成左右。", "sort": "other"}
+{"lang": "zh", "text": "扫码页面在光线暗的仓库里识别率很低。", "sort": "other"}
+{"lang": "ja", "text": "本流のブランチへ直接書き込むことは禁止で、変更はすべてプルリクエストを通します。", "sort": "work"}
+{"lang": "ja", "text": "どんな修正でも、取り込む前に別の担当者の承認をもらうこと。", "sort": "work"}
+{"lang": "ja", "text": "不具合を直すときは、再現するテストを必ず一緒に追加する。", "sort": "work"}
+{"lang": "ja", "text": "パスワードや秘密鍵は、いかなる場合もリポジトリに入れない。", "sort": "work"}
+{"lang": "ja", "text": "コミットメッセージは日本語で書き、変更した理由まで残す。", "sort": "work"}
+{"lang": "ja", "text": "金曜日と連休前は本番への反映を行わない。", "sort": "work"}
+{"lang": "ja", "text": "リリース前には検証環境で一通り動作を確認してから、版番号のタグを付ける。", "sort": "work"}
+{"lang": "ja", "text": "日時はどの層でも協定世界時で保持し、表示の直前に変換する。", "sort": "work"}
+{"lang": "ja", "text": "適用済みのマイグレーションは書き換えず、新しいファイルを足す。", "sort": "work"}
+{"lang": "ja", "text": "例外を握りつぶすのはプロジェクト全体で禁止。", "sort": "work"}
+{"lang": "ja", "text": "外部ライブラリを増やすときは、先にチームで相談する。", "sort": "work"}
+{"lang": "ja", "text": "整形や改名だけの変更は、機能の修正と分けて出す。", "sort": "work"}
+{"lang": "ja", "text": "検索画面は一度に最大五十件までしか表示できない。", "sort": "other"}
+{"lang": "ja", "text": "帳票出力の部分は二〇一九年に外注先が作ったものです。", "sort": "other"}
+{"lang": "ja", "text": "決済まわりの窓口は佐藤さんです。", "sort": "other"}
+{"lang": "ja", "text": "利用企業は現在およそ三百社。", "sort": "other"}
+{"lang": "ja", "text": "来年度中に管理画面を作り直す予定がある。", "sort": "other"}
+{"lang": "ja", "text": "添付ファイルの上限は一件あたり二十メガバイト。", "sort": "other"}
+{"lang": "ja", "text": "以前は社内のサーバーで動かしていたが、今はクラウドに移っている。", "sort": "other"}
+{"lang": "ja", "text": "打刻アプリは古い端末だと起動に十秒ほどかかる。", "sort": "other"}
+{"lang": "ja", "text": "鈴木さんは四月から育児休業に入ります。", "sort": "other"}
+{"lang": "ja", "text": "在庫の同期処理は毎晩二時に走り、約四十分で終わる。", "sort": "other"}
+{"lang": "ja", "text": "地図画面はオフラインでは白くなる。", "sort": "other"}
+{"lang": "ja", "text": "大阪の顧客から多言語対応の要望が来ている。", "sort": "other"}
+{"lang": "ko", "text": "기본 브랜치에는 누구도 직접 올리지 않고, 모든 변경은 병합 요청을 거친다.", "sort": "work"}
+{"lang": "ko", "text": "어떤 수정이든 합치기 전에 동료 한 명 이상의 승인을 받아야 한다.", "sort": "work"}
+{"lang": "ko", "text": "버그를 고칠 때는 그 문제를 재현하는 테스트를 함께 작성한다.", "sort": "work"}
+{"lang": "ko", "text": "비밀번호나 인증 키는 절대로 저장소에 넣지 않는다.", "sort": "work"}
+{"lang": "ko", "text": "커밋 메시지에는 무엇을 왜 바꿨는지 한국어로 적는다.", "sort": "work"}
+{"lang": "ko", "text": "금요일 오후에는 운영 서버에 배포하지 않는다.", "sort": "work"}
+{"lang": "ko", "text": "배포 전에 스테이징에서 주요 흐름을 직접 확인하고 버전 태그를 붙인다.", "sort": "work"}
+{"lang": "ko", "text": "시간은 전 구간에서 UTC로 저장하고 화면에 보여줄 때만 변환한다.", "sort": "work"}
+{"lang": "ko", "text": "이미 적용된 마이그레이션 파일은 고치지 말고 새로 만든다.", "sort": "work"}
+{"lang": "ko", "text": "로그에는 어디서든 개인정보를 남기지 않는다.", "sort": "work"}
+{"lang": "ko", "text": "외부 라이브러리를 추가하려면 먼저 팀에서 합의한다.", "sort": "work"}
+{"lang": "ko", "text": "리팩터링과 기능 추가는 한 요청에 섞지 않는다.", "sort": "work"}
+{"lang": "ko", "text": "장바구니 화면에는 상품을 최대 99개까지 담을 수 있다.", "sort": "other"}
+{"lang": "ko", "text": "정산 모듈은 2020년에 외주 업체가 처음 만들었다.", "sort": "other"}
+{"lang": "ko", "text": "결제사 연동 담당자는 박지훈 님이다.", "sort": "other"}
+{"lang": "ko", "text": "하루 평균 주문은 약 8천 건이다.", "sort": "other"}
+{"lang": "ko", "text": "내년 상반기에 태블릿 전용 화면을 낼 계획이다.", "sort": "other"}
+{"lang": "ko", "text": "채팅창은 이미지를 한 번에 다섯 장까지만 보낼 수 있다.", "sort": "other"}
+{"lang": "ko", "text": "예전에는 관리자 페이지가 별도 서버에서 돌았다.", "sort": "other"}
+{"lang": "ko", "text": "알림 설정 화면은 구형 안드로이드에서 글자가 잘린다.", "sort": "other"}
+{"lang": "ko", "text": "김수연 님이 다음 달에 디자인 팀으로 옮긴다.", "sort": "other"}
+{"lang": "ko", "text": "검색 색인을 전부 다시 만들면 세 시간쯤 걸린다.", "sort": "other"}
+{"lang": "ko", "text": "부산 고객사는 엑셀 내려받기를 가장 많이 쓴다.", "sort": "other"}
+{"lang": "ko", "text": "지도 API 무료 한도는 하루 30만 건이다.", "sort": "other"}

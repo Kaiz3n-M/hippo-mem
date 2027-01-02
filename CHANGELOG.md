@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+
+- **Rules on how work is done are known in nine more languages.** The room that a session start keeps for them since 0.50.0 went by English words. It now knows German, Spanish, French, Italian, Portuguese, Russian, Chinese, Japanese and Korean too: of 108 such notes by another
+  writer 84 are recognised, 10 before, and 4 of 108 others. English projects get the same start as before. See [eval/langs](eval/langs/RESULT.md).
+
 ### Fixed
 
 - **What holds "for now" stays in the start of a session until it ends.** "Skip the e2e tests until Friday" was shown only as long as it was among the 60 newest notes. In a busy project it went out of view while it still held. It now has a place
