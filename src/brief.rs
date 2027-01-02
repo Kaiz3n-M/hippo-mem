@@ -64,11 +64,12 @@ const ALL: &[&str] = &[
     "all services", "every service", "more than one module", "across",
 ];
 
-/// The same in other languages, as whole words; none is an English word.
+/// The same in other languages, as whole words; none is an English word by
+/// itself or a name (Rami, Rama).
 #[rustfmt::skip]
 const WORK_ELSEWHERE: &[&str] = &[
     // German
-    "commits", "commit nachricht", "commit nachrichten", "änderung", "änderungen", "abhängigkeit", "abhängigkeiten", "bibliothek", "bibliotheken",
+    "commit nachricht", "commit nachrichten", "änderung", "änderungen", "abhängigkeit", "abhängigkeiten", "bibliothek", "bibliotheken",
     "prüfung", "begutachtung", "freigabe", "freigaben", "freigeben", "zweig", "zweige", "hauptzweig", "zusammenführen", "testabdeckung", "getestet",
     "testen", "kommentare", "kommentar", "dokumentation", "dokumentieren", "dokumentiert", "benennung", "bezeichner", "variablennamen", "dateinamen",
     "funktionsnamen", "einrückung", "eingerückt", "leerzeichen", "zugangsdaten", "passwörter", "geheimnisse", "kundendaten", "änderungsprotokoll",
@@ -76,19 +77,19 @@ const WORK_ELSEWHERE: &[&str] = &[
     "projektweit", "im ganzen projekt", "im gesamten projekt", "überall", "nirgends", "warnungen", "übersetzt", "umbau", "aufräumen", "absprache",
     "vier augen", "ticketnummer", "datenbankmigrationen", "migrationen",
     // Spanish
-    "cambio", "cambios", "dependencia", "dependencias", "biblioteca", "bibliotecas", "librería", "librerías", "revisión", "revisiones", "rama", "ramas",
-    "fusionar", "fusiona", "fusionan", "prueba", "pruebas", "cobertura", "comentario", "comentarios", "documentación", "documentar", "documenta",
-    "nombres de variables", "nombres de archivos", "sangría", "tabuladores", "credenciales", "contraseñas", "secretos", "claves", "código", "repositorio",
+    "cambio", "cambios", "dependencia", "dependencias", "biblioteca", "bibliotecas", "librería", "librerías", "revisión", "revisiones", "ramas",
+    "fusionar", "fusiona", "fusionan", "prueba", "pruebas", "comentario", "comentarios", "documentación", "documentar", "documenta",
+    "nombres de variables", "nombres de archivos", "sangría", "tabuladores", "credenciales", "contraseñas", "secretos", "código", "repositorio",
     "despliegue", "despliegues", "desplegar", "despliega", "advertencias", "migraciones", "en todo el proyecto", "todo el código", "compila", "compilar",
     "solicitud de cambios", "registro de cambios", "refactorización", "refactorizar", "mensajes de commit",
     // French
     "changement", "changements", "dépendance", "dépendances", "bibliothèque", "bibliothèques", "relecture", "relectures",
-    "relu", "relue", "branche", "fusionner", "fusionne", "fusionnée", "essais", "tests unitaires", "couverture", "commentaires", "commentaire",
+    "relu", "relue", "branche", "fusionner", "fusionne", "fusionnée", "essais", "tests unitaires", "commentaires", "commentaire",
     "documentée", "documenter", "noms de variables", "noms de fichiers", "nommage", "indentation", "espaces", "identifiants", "mots de passe", "dépôt",
     "déploiement", "déploiements", "déployer", "déploie", "avertissements", "avertissement", "dans tout le projet", "tout le projet", "tout le code",
     "code source", "journal des modifications", "livraison", "livraisons", "messages de commit", "refactorisation", "partout",
     // Italian
-    "modifica", "modifiche", "dipendenza", "dipendenze", "libreria", "librerie", "revisione", "revisioni", "ramo", "rami", "unire", "test unitari",
+    "modifica", "modifiche", "dipendenza", "dipendenze", "libreria", "librerie", "revisione", "revisioni", "unire", "test unitari",
     "copertura", "commenti", "commento", "documentazione", "documentare", "nomi delle variabili", "nomi dei file", "rientro", "indentazione", "spazi",
     "credenziali", "segreti", "codice", "rilascio", "rilasci", "rilasciare", "rilascia", "avvisi", "migrazioni", "in tutto il progetto", "tutto il codice",
     "registro delle modifiche", "compilazione", "messaggi di commit", "ovunque", "collaudo",

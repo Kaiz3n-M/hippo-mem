@@ -250,7 +250,7 @@ the right things at the right moments.
   hints on every function"*. Incidental facts are left to per-prompt recall.
   Behind them come, in up to 750 characters more, notes on how work is done in
   the project (commits, tests, reviews, naming …; in ten languages) that had no
-  room, old ones too, and before those what holds "for now" and has become old.
+  room, old ones too, and in up to 400 what holds "for now".
   In a git repository it first reads the manifests (package.json, lockfiles,
   pyproject.toml, Cargo.toml, go.mod, version files, Dockerfiles, workflows
   …) into at most 15 stack facts, cached by the files' sizes and times, and

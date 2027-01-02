@@ -47,9 +47,10 @@ const BRIEF_GLOBAL: usize = 500;
 /// On top of it, for notes on how work is done in the project that had no
 /// room in it: about 190 tokens, once a session (eval/spread).
 const WORK_CHARS: usize = 750;
-/// Before them in that room: notes that hold for now, if newer ones have
-/// pushed them out of those the brief looks at.
-const FOR_NOW: usize = 5;
+/// And for notes that hold for now and had no room in it, however old.
+const NOW_CHARS: usize = 400;
+/// What a start has on top of the brief, and gives up first where room is short.
+const EXTRA_CHARS: usize = WORK_CHARS + NOW_CHARS;
 /// Memories per scope the brief chooses from, besides keyed ones.
 pub const BRIEF_POOL: usize = 60;
 /// Three short memories need less than half of it. A long one is shown whole or,
@@ -226,17 +227,17 @@ pub fn session_start_and(
         let brief = brief_of(engine, ns, &had, at_edits, whole, less)?;
         let none = brief.is_empty();
         // Notes on how work is done give way first, and without a word.
-        let out = with(brief, less.saturating_sub(WORK_CHARS));
+        let out = with(brief, less.saturating_sub(EXTRA_CHARS));
         let over = units(&out).saturating_sub(MOST_OUT);
         if over == 0 {
             return Ok(out);
         }
-        if none || less >= BRIEF_CHARS + WORK_CHARS {
+        if none || less >= BRIEF_CHARS + EXTRA_CHARS {
             // Whole lines: a rule cut in two could say something else.
             let out = with(String::new(), less);
             return Ok(if units(&out) <= MOST_OUT { out } else { cut_lines(&out) });
         }
-        less = (less + over).min(BRIEF_CHARS + WORK_CHARS);
+        less = (less + over).min(BRIEF_CHARS + EXTRA_CHARS);
     }
 }
 
@@ -268,13 +269,13 @@ pub fn with_reason(mut out: String, why: &str) -> String {
 }
 
 /// The notes that the brief shows, the user's among them, without those that
-/// have room of their own (`WORK_CHARS`): a start with the newest notes is
+/// have room of their own (`EXTRA_CHARS`): a start with the newest notes is
 /// weighed against the brief itself.
 pub fn in_brief(engine: &mut Engine, ns: &str, at_edits: bool) -> Result<HashSet<i64>> {
     let had: Vec<i64> = confirmed::ids(engine.conn())?.into_iter().collect();
     let before = std::mem::take(&mut engine.trace);
     engine.trace.start();
-    let brief = brief_of(engine, ns, &had, at_edits, false, WORK_CHARS);
+    let brief = brief_of(engine, ns, &had, at_edits, false, EXTRA_CHARS);
     let trace = std::mem::replace(&mut engine.trace, before).take();
     brief?;
     Ok(trace.shown())
@@ -283,8 +284,8 @@ pub fn in_brief(engine: &mut Engine, ns: &str, at_edits: bool) -> Result<HashSet
 /// The brief, without the memories `had`: they are where the user's rules are.
 /// They take up their room here all the same, so that a session gets the notes
 /// it got before, and no others in their place.
-/// `less`: characters it has to do without, the first of them those that notes
-/// on how work is done have on top.
+/// `less`: characters it has to do without, the first of them those on top, and
+/// of these first the ones for how work is done.
 fn brief_of(
     engine: &mut Engine,
     ns: &str,
@@ -297,22 +298,21 @@ fn brief_of(
     // The project under every name it had, then the user.
     let own = if whole { vec![] } else { engine.own_names(ns) };
     let user = if ns == GLOBAL { vec![] } else { vec![GLOBAL.to_string()] };
-    // Older notes, which get room of their own; those that hold for now first.
-    let (mut older, mut for_now): (HashSet<i64>, Vec<i64>) = Default::default();
+    // Older notes, which the brief itself does not look at.
+    let mut older: HashSet<i64> = HashSet::new();
     for names in [own, user].iter().filter(|n| whole || !n.is_empty()) {
         let mut pool = Vec::new();
         for n in names {
             pool.extend(engine.keyed_and_recent(n, BRIEF_POOL)?);
             let mut found = engine.for_now(n)?;
             found.retain(|m| pool.iter().all(|x| x.id != m.id));
-            for_now.extend(found.iter().map(|m| m.id));
+            older.extend(found.iter().map(|m| m.id));
             pool.extend(found);
         }
         // Facts from the manifests are one Stack line, not notes.
         pool.retain(|m| !stack::is_fact(m.key.as_deref()) && !playbook::is_memory(m));
         pools.push(pool);
     }
-    older.extend(&for_now);
     // On how work is done in the project; not what is the user's own.
     if !whole && ns != GLOBAL {
         for n in &engine.own_names(ns) {
@@ -356,15 +356,16 @@ fn brief_of(
             brief::apart(ranked).into_iter().filter_map(line).collect()
         })
         .collect();
-    let all_now = pools.iter().flatten().filter(|m| for_now.contains(&m.id));
-    let mut apart: Vec<(i64, String)> = all_now.filter_map(line).take(FOR_NOW).collect();
-    apart.extend(if whole || ns == GLOBAL {
+    let mut for_now: Vec<&Memory> = all.iter().copied().filter(|m| expiring.contains_key(&m.id)).collect();
+    for_now.sort_by_key(|m| std::cmp::Reverse(m.id));
+    let for_now: Vec<(i64, String)> = for_now.into_iter().filter_map(line).collect();
+    let work: Vec<(i64, String)> = if whole || ns == GLOBAL {
         vec![]
     } else {
         let only = paths::of_all(engine.conn(), &pools[0]);
         let of = pools[0].iter().filter(|m| !only.contains_key(&m.id) && !last.contains(&m.id));
-        brief::work(of).into_iter().filter_map(line).collect::<Vec<_>>()
-    });
+        brief::work(of).into_iter().filter_map(line).collect()
+    };
     // The user's scope comes second but keeps up to BRIEF_GLOBAL of the space.
     let global_need: usize = lines.get(1).map_or(0, |g| g.iter().map(|(_, l)| l.len()).sum());
     if engine.trace.on() {
@@ -375,9 +376,9 @@ fn brief_of(
         }
     }
     let mut used = stack_line.as_ref().map_or(0, |l| l.len() + 1);
-    let mut shown: Vec<(i64, String)> = Vec::new();
+    let (mut shown, mut behind_project): (Vec<(i64, String)>, usize) = (Vec::new(), 0);
     for (i, ls) in lines.into_iter().enumerate() {
-        let most = BRIEF_CHARS - less.saturating_sub(WORK_CHARS);
+        let most = BRIEF_CHARS - less.saturating_sub(EXTRA_CHARS);
         let cap = if i == 0 { most.saturating_sub(global_need.min(BRIEF_GLOBAL)) } else { most };
         for (id, l) in ls {
             if used + l.len() <= cap {
@@ -388,18 +389,22 @@ fn brief_of(
             }
         }
         if i == 0 {
-            // Room of its own, so that it costs no other note its place.
-            let mut room = WORK_CHARS.saturating_sub(less);
-            let mut there: HashSet<i64> = shown.iter().map(|(id, _)| *id).collect();
-            for (id, l) in &apart {
-                if l.len() <= room && !there.contains(id) && !had.contains(id) {
-                    room -= l.len();
-                    there.insert(*id);
-                    shown.push((*id, l.clone()));
-                }
+            behind_project = shown.len();
+        }
+    }
+    // On top, so that it costs no other note its place.
+    let mut there: HashSet<i64> = shown.iter().map(|(id, _)| *id).chain(had.iter().copied()).collect();
+    let mut extra: Vec<(i64, String)> = Vec::new();
+    let now_room = NOW_CHARS - less.saturating_sub(WORK_CHARS).min(NOW_CHARS);
+    for (notes, mut room) in [(for_now, now_room), (work, WORK_CHARS.saturating_sub(less))] {
+        for (id, l) in notes {
+            if l.len() <= room && there.insert(id) {
+                room -= l.len();
+                extra.push((id, l));
             }
         }
     }
+    shown.splice(behind_project..behind_project, extra);
     if shown.is_empty() && stack_line.is_none() && playbooks.is_none() && waiting.is_none() {
         return Ok(String::new());
     }
@@ -1955,8 +1960,11 @@ mod tests {
         }
         let b = session_start(&mut e, "shop", None, false, false).unwrap();
         assert!(b.contains("blue kiosk") && b.contains("red phone") && !b.contains("green kiosk"), "{b}");
+        // And it costs no other note its place.
+        let without = b.lines().filter(|l| !l.contains("kiosk") && !l.contains("red phone")).count();
         e.params.clock = Some(t0 + 8 * 86_400);
         let b = session_start(&mut e, "shop", None, false, false).unwrap();
+        assert_eq!(b.lines().count(), without, "{b}");
         assert!(!b.contains("blue kiosk") && !b.contains("red phone"), "{b}");
     }
 
@@ -1988,12 +1996,12 @@ mod tests {
         assert!(body > BRIEF_CHARS && body <= BRIEF_CHARS + WORK_CHARS, "{body}");
         // Where room is short they go first, and the brief itself stays whole.
         let lines = |b: &str| b.lines().filter(|l| l.starts_with('#')).map(String::from).collect::<Vec<_>>();
-        let less = lines(&brief_of(&mut e, "shop", &[], false, false, WORK_CHARS).unwrap());
+        let less = lines(&brief_of(&mut e, "shop", &[], false, false, EXTRA_CHARS).unwrap());
         assert!(
             !less.iter().any(|l| l.contains("in German")) && less.iter().any(|l| l.contains("port 8443"))
         );
         assert!(less.iter().all(|l| b.contains(l.as_str())) && less.len() < lines(&b).len());
-        let cut = lines(&brief_of(&mut e, "shop", &[], false, false, WORK_CHARS + 400).unwrap());
+        let cut = lines(&brief_of(&mut e, "shop", &[], false, false, EXTRA_CHARS + 400).unwrap());
         assert!(!cut.is_empty() && cut.len() < less.len());
         assert_eq!(in_brief(&mut e, "shop", false).unwrap().len(), less.len());
     }

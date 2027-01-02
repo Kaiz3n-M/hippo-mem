@@ -5,12 +5,12 @@
 ### Changed
 
 - **Rules on how work is done are known in nine more languages.** The room that a session start keeps for them since 0.50.0 went by English words. It now knows German, Spanish, French, Italian, Portuguese, Russian, Chinese, Japanese and Korean too: of 108 such notes by another
-  writer 84 are recognised, 10 before, and 4 of 108 others. English projects get the same start as before. See [eval/langs](eval/langs/RESULT.md).
+  writer 84 are recognised, 10 before, and 4 of 108 others. In our English test projects no note is taken for more than before. See [eval/langs](eval/langs/RESULT.md).
 
 ### Fixed
 
-- **What holds "for now" stays in the start of a session until it ends.** "Skip the e2e tests until Friday" was shown only as long as it was among the 60 newest notes. In a busy project it went out of view while it still held. It now has a place
-  in the extra room that 0.50.0 added, so no other note gives way (up to five such notes; also for what you said about yourself).
+- **What holds "for now" stays in the start of a session longer.** "Skip the e2e tests until Friday" was shown only as long as it was among the 60 newest notes. In a busy project it went out of view while it still held. Notes with an end that
+  have no place in the brief now get up to 400 characters of their own, the newest first, until they end; also what you said about yourself. No other note gives way for it.
 
 ## 0.50.0
 

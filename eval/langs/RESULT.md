@@ -12,5 +12,8 @@ Run once on the 216 notes (sha256 34ee414a82fb7bf4…), after the lists were com
 
 By language, notes on work: German 9, Spanish 10, French 10, Italian 8, Portuguese 8, Russian 11, Chinese 11, Japanese 8, Korean 9 of 12.
 
+After the run the review found names and English words in the lists (Rami, Rama, *couverture*, *claves*, Cobertura). They are out; counted again, the figures are the same. Words with a second meaning are left: German *Branche* is also an
+industry, Spanish *tipo de cambio* an exchange rate.
+
 **What it doesn't show.** A sign gives a note a chance at the room, not a place in it. One writer, a language model, wrote all nine languages and no native speaker has read them; 12 notes a language are few. The other order of the start, by "always", "never" and "prefer", still
 knows English only.
