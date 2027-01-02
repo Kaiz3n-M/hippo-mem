@@ -47,6 +47,9 @@ const BRIEF_GLOBAL: usize = 500;
 /// On top of it, for notes on how work is done in the project that had no
 /// room in it: about 190 tokens, once a session (eval/spread).
 const WORK_CHARS: usize = 750;
+/// Before them in that room: notes that hold for now, if newer ones have
+/// pushed them out of those the brief looks at.
+const FOR_NOW: usize = 5;
 /// Memories per scope the brief chooses from, besides keyed ones.
 pub const BRIEF_POOL: usize = 60;
 /// Three short memories need less than half of it. A long one is shown whole or,
@@ -294,21 +297,27 @@ fn brief_of(
     // The project under every name it had, then the user.
     let own = if whole { vec![] } else { engine.own_names(ns) };
     let user = if ns == GLOBAL { vec![] } else { vec![GLOBAL.to_string()] };
+    // Older notes, which get room of their own; those that hold for now first.
+    let (mut older, mut for_now): (HashSet<i64>, Vec<i64>) = Default::default();
     for names in [own, user].iter().filter(|n| whole || !n.is_empty()) {
         let mut pool = Vec::new();
         for n in names {
             pool.extend(engine.keyed_and_recent(n, BRIEF_POOL)?);
+            let mut found = engine.for_now(n)?;
+            found.retain(|m| pool.iter().all(|x| x.id != m.id));
+            for_now.extend(found.iter().map(|m| m.id));
+            pool.extend(found);
         }
         // Facts from the manifests are one Stack line, not notes.
         pool.retain(|m| !stack::is_fact(m.key.as_deref()) && !playbook::is_memory(m));
         pools.push(pool);
     }
-    // Older notes on how work is done in the project; not what is the user's own.
-    let mut older: HashSet<i64> = HashSet::new();
+    older.extend(&for_now);
+    // On how work is done in the project; not what is the user's own.
     if !whole && ns != GLOBAL {
         for n in &engine.own_names(ns) {
             let mut found = engine.older_on_work(n, BRIEF_POOL)?;
-            // What the user put right is there already.
+            // What the user put right is there already, and what holds for now.
             found.retain(|m| pools[0].iter().all(|x| x.id != m.id));
             older.extend(found.iter().map(|m| m.id));
             pools[0].extend(found);
@@ -347,13 +356,15 @@ fn brief_of(
             brief::apart(ranked).into_iter().filter_map(line).collect()
         })
         .collect();
-    let work: Vec<(i64, String)> = if whole || ns == GLOBAL {
+    let all_now = pools.iter().flatten().filter(|m| for_now.contains(&m.id));
+    let mut apart: Vec<(i64, String)> = all_now.filter_map(line).take(FOR_NOW).collect();
+    apart.extend(if whole || ns == GLOBAL {
         vec![]
     } else {
         let only = paths::of_all(engine.conn(), &pools[0]);
         let of = pools[0].iter().filter(|m| !only.contains_key(&m.id) && !last.contains(&m.id));
-        brief::work(of).into_iter().filter_map(line).collect()
-    };
+        brief::work(of).into_iter().filter_map(line).collect::<Vec<_>>()
+    });
     // The user's scope comes second but keeps up to BRIEF_GLOBAL of the space.
     let global_need: usize = lines.get(1).map_or(0, |g| g.iter().map(|(_, l)| l.len()).sum());
     if engine.trace.on() {
@@ -379,10 +390,11 @@ fn brief_of(
         if i == 0 {
             // Room of its own, so that it costs no other note its place.
             let mut room = WORK_CHARS.saturating_sub(less);
-            let there: HashSet<i64> = shown.iter().map(|(id, _)| *id).collect();
-            for (id, l) in work.iter().filter(|(id, _)| !there.contains(id) && !had.contains(id)) {
-                if l.len() <= room {
+            let mut there: HashSet<i64> = shown.iter().map(|(id, _)| *id).collect();
+            for (id, l) in &apart {
+                if l.len() <= room && !there.contains(id) && !had.contains(id) {
                     room -= l.len();
+                    there.insert(*id);
                     shown.push((*id, l.clone()));
                 }
             }
@@ -1920,6 +1932,32 @@ mod tests {
         assert!(b.contains("job number 39") && b.contains("number is 14"), "{b}");
         let body = b.lines().filter(|l| l.starts_with('#')).map(str::len).sum::<usize>();
         assert!(body <= BRIEF_CHARS, "{body}");
+    }
+
+    #[test]
+    fn what_holds_for_now_is_in_the_brief_however_many_notes_came_since() {
+        let mut e = Engine::in_memory(None).unwrap();
+        let t0 = e.clock();
+        let week = crate::engine::Expiry::parse("7d", None, t0).unwrap();
+        let mut save = |ns: &str, t: &str, x: &crate::engine::Expiry| {
+            e.remember_until(ns, t, None, &[], None, x).unwrap().id
+        };
+        save("shop", "The blue kiosk stays shut", &week);
+        save(GLOBAL, "User answers on the red phone only", &week);
+        save("other", "The green kiosk stays shut", &week);
+        for i in 0..90 {
+            save(
+                "shop",
+                &format!("Lorry {i} came to the yard with {} kilos", 300 + 7 * i),
+                &Default::default(),
+            );
+            save(GLOBAL, &format!("User saw {} birds on walk {i}", 20 + 3 * i), &Default::default());
+        }
+        let b = session_start(&mut e, "shop", None, false, false).unwrap();
+        assert!(b.contains("blue kiosk") && b.contains("red phone") && !b.contains("green kiosk"), "{b}");
+        e.params.clock = Some(t0 + 8 * 86_400);
+        let b = session_start(&mut e, "shop", None, false, false).unwrap();
+        assert!(!b.contains("blue kiosk") && !b.contains("red phone"), "{b}");
     }
 
     #[test]

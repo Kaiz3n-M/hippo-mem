@@ -5712,6 +5712,20 @@ impl Engine {
         Ok(v)
     }
 
+    /// The notes without a key that hold for a time and still do, newest first.
+    pub fn for_now(&self, ns: &str) -> Result<Vec<Memory>> {
+        let found = self.select_memories(
+            &format!(
+                "SELECT id, text, key, tags, created_at FROM memories INDEXED BY memories_expiring
+                 WHERE namespace = ?1 AND expires_at IS NOT NULL AND superseded_by IS NULL AND key IS NULL AND {}
+                 ORDER BY id DESC LIMIT 100",
+                self.visible(2, 3)?
+            ),
+            params![ns, self.clock(), self.session],
+        )?;
+        Ok(found)
+    }
+
     /// Of the notes without a key and older than the `recent` newest of them, those most about how
     /// work is done in the whole project. It is said in the first weeks, and
     /// holds. Not those that wait for their files, nor what a start never shows.

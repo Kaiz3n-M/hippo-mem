@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **What holds "for now" stays in the start of a session until it ends.** "Skip the e2e tests until Friday" was shown only as long as it was among the 60 newest notes. In a busy project it went out of view while it still held. It now has a place
+  in the extra room that 0.50.0 added, so no other note gives way (up to five such notes; also for what you said about yourself).
+
 ## 0.50.0
 
 ### Changed
