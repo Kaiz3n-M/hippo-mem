@@ -64,6 +64,63 @@ const ALL: &[&str] = &[
     "all services", "every service", "more than one module", "across",
 ];
 
+/// The same in other languages, as whole words; none is an English word.
+#[rustfmt::skip]
+const WORK_ELSEWHERE: &[&str] = &[
+    // German
+    "commits", "commit nachricht", "commit nachrichten", "änderung", "änderungen", "abhängigkeit", "abhängigkeiten", "bibliothek", "bibliotheken",
+    "prüfung", "begutachtung", "freigabe", "freigaben", "freigeben", "zweig", "zweige", "hauptzweig", "zusammenführen", "testabdeckung", "getestet",
+    "testen", "kommentare", "kommentar", "dokumentation", "dokumentieren", "dokumentiert", "benennung", "bezeichner", "variablennamen", "dateinamen",
+    "funktionsnamen", "einrückung", "eingerückt", "leerzeichen", "zugangsdaten", "passwörter", "geheimnisse", "kundendaten", "änderungsprotokoll",
+    "veröffentlichung", "veröffentlichungen", "veröffentlicht", "ausgeliefert", "auslieferung", "quelltext", "quellcode", "codebasis", "programmcode",
+    "projektweit", "im ganzen projekt", "im gesamten projekt", "überall", "nirgends", "warnungen", "übersetzt", "umbau", "aufräumen", "absprache",
+    "vier augen", "ticketnummer", "datenbankmigrationen", "migrationen",
+    // Spanish
+    "cambio", "cambios", "dependencia", "dependencias", "biblioteca", "bibliotecas", "librería", "librerías", "revisión", "revisiones", "rama", "ramas",
+    "fusionar", "fusiona", "fusionan", "prueba", "pruebas", "cobertura", "comentario", "comentarios", "documentación", "documentar", "documenta",
+    "nombres de variables", "nombres de archivos", "sangría", "tabuladores", "credenciales", "contraseñas", "secretos", "claves", "código", "repositorio",
+    "despliegue", "despliegues", "desplegar", "despliega", "advertencias", "migraciones", "en todo el proyecto", "todo el código", "compila", "compilar",
+    "solicitud de cambios", "registro de cambios", "refactorización", "refactorizar", "mensajes de commit",
+    // French
+    "changement", "changements", "modification", "modifications", "dépendance", "dépendances", "bibliothèque", "bibliothèques", "relecture", "relectures",
+    "relu", "relue", "branche", "fusionner", "fusionne", "fusionnée", "essais", "tests unitaires", "couverture", "commentaires", "commentaire",
+    "documentée", "documenter", "noms de variables", "noms de fichiers", "nommage", "indentation", "espaces", "identifiants", "mots de passe", "dépôt",
+    "déploiement", "déploiements", "déployer", "déploie", "avertissements", "avertissement", "dans tout le projet", "tout le projet", "tout le code",
+    "code source", "journal des modifications", "livraison", "livraisons", "compilation", "messages de commit", "refactorisation", "partout",
+    // Italian
+    "modifica", "modifiche", "dipendenza", "dipendenze", "libreria", "librerie", "revisione", "revisioni", "ramo", "rami", "unire", "test unitari",
+    "copertura", "commenti", "commento", "documentazione", "documentare", "nomi delle variabili", "nomi dei file", "rientro", "indentazione", "spazi",
+    "credenziali", "segreti", "codice", "rilascio", "rilasci", "rilasciare", "rilascia", "avvisi", "migrazioni", "in tutto il progetto", "tutto il codice",
+    "registro delle modifiche", "compilazione", "messaggi di commit", "ovunque", "collaudo",
+    // Portuguese
+    "alteração", "alterações", "mudança", "mudanças", "dependência", "dependências", "revisão", "revisões", "ramo principal", "mesclar", "teste",
+    "testes", "comentários", "comentário", "documentação", "nomes de variáveis", "nomes de arquivos", "indentação", "recuo", "senhas", "segredos",
+    "credenciais", "repositório", "implantação", "implantações", "lançamento", "lançamentos", "avisos", "migrações", "em todo o projeto",
+    "todo o código", "registro de alterações", "refatoração", "refatorar", "mensagens de commit", "publicação",
+    // Russian
+    "коммит", "коммиты", "коммитов", "коммите", "коммитах", "коммитим", "ветка", "ветки", "ветку", "ветке", "веток", "ветках", "слияние", "слияния",
+    "сливаем", "ревью", "проверка", "проверки", "проверку", "тест", "тесты", "тестов", "тестами", "тестах", "покрытие", "зависимость", "зависимости",
+    "зависимостей", "библиотека", "библиотеки", "библиотеку", "библиотек", "комментарии", "комментариев", "комментарий", "документация", "документацию",
+    "документации", "имена", "именование", "именуем", "отступ", "отступы", "пробелы", "пробела", "пароли", "паролей", "секреты", "секретов", "ключи",
+    "код", "кода", "коде", "коду", "кодом", "репозиторий", "репозитории", "репозитория", "релиз", "релизы", "релиза", "релизов", "релизом", "деплой",
+    "деплоим", "выкатываем", "сборка", "сборки", "сборку", "сборке", "предупреждения", "предупреждений", "миграции", "миграций", "рефакторинг",
+    "изменение", "изменения", "изменений", "правки", "задачи", "во всём проекте", "во всем проекте", "везде", "нигде",
+];
+
+/// And where words are not parted by spaces: anywhere in the text.
+#[rustfmt::skip]
+const WORK_UNPARTED: &[&str] = &[
+    // Chinese
+    "提交", "分支", "合并", "代码", "评审", "审查", "审核", "测试", "依赖", "第三方库", "注释", "文档", "命名", "缩进", "密钥", "密码", "仓库", "发布",
+    "上线", "部署", "变更", "更新日志", "警告", "迁移", "重构", "整个项目", "所有模块", "全项目", "规范",
+    // Japanese
+    "コミット", "ブランチ", "マージ", "コード", "レビュー", "テスト", "依存", "ライブラリ", "コメント", "ドキュメント", "命名", "インデント", "秘密情報",
+    "パスワード", "リポジトリ", "リリース", "デプロイ", "変更履歴", "警告", "マイグレーション", "リファクタリング", "プロジェクト全体", "プルリク", "規約",
+    // Korean
+    "커밋", "브랜치", "병합", "머지", "코드", "리뷰", "검토", "테스트", "의존성", "라이브러리", "주석", "문서", "네이밍", "이름 규칙", "들여쓰기", "비밀번호",
+    "비밀키", "저장소", "릴리스", "릴리즈", "배포", "변경", "경고", "마이그레이션", "리팩터링", "리팩토링", "프로젝트 전체", "규칙",
+];
+
 /// Whether a note is about how work is done in the whole project: 1 for one
 /// sign of it, 1.5 for more. "Commit messages are in German" says neither
 /// "always" nor "never", and the limits of one module say little else.
@@ -72,7 +129,7 @@ pub fn wide(text: &str) -> f32 {
     static SIGNS: OnceLock<HashMap<&str, Vec<Vec<&str>>>> = OnceLock::new();
     let signs = SIGNS.get_or_init(|| {
         let mut by: HashMap<&str, Vec<Vec<&str>>> = HashMap::new();
-        for sign in WORK.iter().chain(ALL) {
+        for sign in WORK.iter().chain(ALL).chain(WORK_ELSEWHERE) {
             let words: Vec<&str> = sign.split(' ').collect();
             by.entry(words[0]).or_default().push(words);
         }
@@ -92,7 +149,11 @@ pub fn wide(text: &str) -> f32 {
             break;
         }
     }
-    [0.0, 1.0, 1.5][found.len().min(2)]
+    let mut n = found.len();
+    if n < 2 && !lower.is_ascii() {
+        n += WORK_UNPARTED.iter().filter(|w| lower.contains(**w)).take(2).count();
+    }
+    [0.0, 1.0, 1.5][n.min(2)]
 }
 
 /// How much a memory reads as a standing instruction: 2 for a rule
@@ -241,6 +302,25 @@ mod tests {
         assert_eq!(standing("Old reports are archived to cold storage every quarter."), 0.0);
     }
 
+    /// HIPPO_LANGS: eval/langs/blind.jsonl, or stores of eval/spread.
+    #[test]
+    #[ignore]
+    fn measure_signs() {
+        let mut of: std::collections::BTreeMap<String, [usize; 2]> = Default::default();
+        for file in std::env::var("HIPPO_LANGS").unwrap().split(',') {
+            for l in std::fs::read_to_string(file).unwrap().lines() {
+                let r: serde_json::Value = serde_json::from_str(l).unwrap();
+                let name = format!("{} {}", r["lang"].as_str().unwrap_or("en"), r["sort"].as_str().unwrap());
+                let n = of.entry(name).or_default();
+                n[0] += usize::from(wide(r["text"].as_str().unwrap()) > 0.0);
+                n[1] += 1;
+            }
+        }
+        for (name, [a, b]) in of {
+            println!("signs: {name} {a} of {b}");
+        }
+    }
+
     #[test]
     fn how_work_is_done_goes_before_the_limits_of_a_module() {
         assert_eq!(wide("Commit messages are in German"), 1.5);
@@ -248,6 +328,8 @@ mod tests {
         assert_eq!(wide("Code comments: none that repeat the code."), 1.5);
         assert_eq!(wide("Checkout reserves an item for 12 minutes and never longer"), 0.0);
         assert_eq!(wide("The prefix is committed"), 0.0);
+        assert!(wide("Neue Abhängigkeiten nur nach Absprache") > 0.0 && wide("所有代码必须经过评审") > 0.0);
+        assert_eq!(wide("Der Lastwagen kam mit Sand auf den Hof"), 0.0);
         assert_eq!(wide(""), 0.0);
         let mut mems = vec![mem(1, "Commit messages are in German")];
         for i in 2..40 {
