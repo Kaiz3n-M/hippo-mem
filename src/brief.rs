@@ -82,11 +82,11 @@ const WORK_ELSEWHERE: &[&str] = &[
     "despliegue", "despliegues", "desplegar", "despliega", "advertencias", "migraciones", "en todo el proyecto", "todo el código", "compila", "compilar",
     "solicitud de cambios", "registro de cambios", "refactorización", "refactorizar", "mensajes de commit",
     // French
-    "changement", "changements", "modification", "modifications", "dépendance", "dépendances", "bibliothèque", "bibliothèques", "relecture", "relectures",
+    "changement", "changements", "dépendance", "dépendances", "bibliothèque", "bibliothèques", "relecture", "relectures",
     "relu", "relue", "branche", "fusionner", "fusionne", "fusionnée", "essais", "tests unitaires", "couverture", "commentaires", "commentaire",
     "documentée", "documenter", "noms de variables", "noms de fichiers", "nommage", "indentation", "espaces", "identifiants", "mots de passe", "dépôt",
     "déploiement", "déploiements", "déployer", "déploie", "avertissements", "avertissement", "dans tout le projet", "tout le projet", "tout le code",
-    "code source", "journal des modifications", "livraison", "livraisons", "compilation", "messages de commit", "refactorisation", "partout",
+    "code source", "journal des modifications", "livraison", "livraisons", "messages de commit", "refactorisation", "partout",
     // Italian
     "modifica", "modifiche", "dipendenza", "dipendenze", "libreria", "librerie", "revisione", "revisioni", "ramo", "rami", "unire", "test unitari",
     "copertura", "commenti", "commento", "documentazione", "documentare", "nomi delle variabili", "nomi dei file", "rientro", "indentazione", "spazi",
