@@ -285,7 +285,7 @@ pub fn in_brief(engine: &mut Engine, ns: &str, at_edits: bool) -> Result<HashSet
 /// They take up their room here all the same, so that a session gets the notes
 /// it got before, and no others in their place.
 /// `less`: characters it has to do without, the first of them those on top, and
-/// of these first the ones for how work is done.
+/// of these first the ones for what holds for now.
 fn brief_of(
     engine: &mut Engine,
     ns: &str,
@@ -395,8 +395,10 @@ fn brief_of(
     // On top, so that it costs no other note its place.
     let mut there: HashSet<i64> = shown.iter().map(|(id, _)| *id).chain(had.iter().copied()).collect();
     let mut extra: Vec<(i64, String)> = Vec::new();
-    let now_room = NOW_CHARS - less.saturating_sub(WORK_CHARS).min(NOW_CHARS);
-    for (notes, mut room) in [(for_now, now_room), (work, WORK_CHARS.saturating_sub(less))] {
+    // Those on work first, one that holds for now among them, or the room that
+    // it leaves would go to a longer one and cost shorter ones theirs.
+    let work_room = WORK_CHARS.saturating_sub(less.saturating_sub(NOW_CHARS));
+    for (notes, mut room) in [(work, work_room), (for_now, NOW_CHARS.saturating_sub(less))] {
         for (id, l) in notes {
             if l.len() <= room && there.insert(id) {
                 room -= l.len();
@@ -1966,6 +1968,32 @@ mod tests {
         let b = session_start(&mut e, "shop", None, false, false).unwrap();
         assert_eq!(b.lines().count(), without, "{b}");
         assert!(!b.contains("blue kiosk") && !b.contains("red phone"), "{b}");
+    }
+
+    /// Its place among those on work is not handed to a longer one, which would
+    /// cost a shorter one its own. And where room is short it goes first.
+    #[test]
+    fn a_note_for_now_on_how_work_is_done_keeps_its_place_among_those() {
+        let mut e = Engine::in_memory(None).unwrap();
+        let week = crate::engine::Expiry::parse("7d", None, e.clock()).unwrap();
+        let mut save = |t: &str, x: &crate::engine::Expiry| {
+            e.remember_until("shop", t, None, &[], None, x).unwrap();
+        };
+        // Of their own words, or they would pass for one note said three times.
+        let long =
+            |c: char, n: usize| (0..n).map(|i| format!("{c}{c}{i:02}{c}")).collect::<Vec<_>>().join(" ");
+        save(&format!("Review the migrations of the depot {}", long('q', 55)), &Default::default());
+        save(&format!("Review the fixtures of the orchard {}", long('v', 72)), &Default::default());
+        save(&format!("Review the imports of the chapel {}", long('z', 38)), &week);
+        save("The blue kiosk stays shut", &week);
+        for i in 0..90 {
+            save(&format!("Lorry {i} came to the yard with {} kilos", 300 + 7 * i), &Default::default());
+        }
+        let b = session_start(&mut e, "shop", None, false, false).unwrap();
+        assert!(b.contains("the chapel") && b.contains("the depot") && b.contains("blue kiosk"), "{b}");
+        assert!(!b.contains("the orchard"), "{b}");
+        let b = brief_of(&mut e, "shop", &[], false, false, NOW_CHARS).unwrap();
+        assert!(b.contains("the chapel") && b.contains("the depot") && !b.contains("blue kiosk"), "{b}");
     }
 
     #[test]
